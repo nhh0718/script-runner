@@ -1,0 +1,104 @@
+{
+  "name": "nhh0718-script-runner",
+  "displayName": "Script Runner Pro",
+  "description": "Scan and run npm/yarn/pnpm scripts from all package.json files with a modern sidebar UI, debug support, and nested project discovery.",
+  "version": "0.2.0",
+  "publisher": "nhh0718",
+  "icon": "icon.png",
+  "keywords": [
+    "script",
+    "runner",
+    "npm",
+    "yarn",
+    "pnpm"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/nhh0718/script-runner.git"
+  },
+  "bugs": {
+    "url": "https://github.com/nhh0718/script-runner/issues"
+  },
+  "homepage": "https://github.com/nhh0718/script-runner#readme",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/package.json",
+    "onWebviewPanel:scriptRunner"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scriptRunner.refresh",
+        "title": "Script Runner: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "scriptRunner.showOutput",
+        "title": "Script Runner: Show Output",
+        "icon": "$(terminal)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "scriptRunnerView",
+          "title": "Script Runner",
+          "icon": "$(terminal)"
+        }
+      ]
+    },
+    "views": {
+      "scriptRunnerView": [
+        {
+          "id": "scriptRunner",
+          "name": "Scripts",
+          "type": "webview"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "scriptRunner.refresh",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      }
+    ],
+    "taskDefinitions": [
+      {
+        "type": "script-runner",
+        "required": ["script", "folder"],
+        "properties": {
+          "script": {
+            "type": "string",
+            "description": "The npm script name to run"
+          },
+          "folder": {
+            "type": "string",
+            "description": "The folder containing the package.json"
+          }
+        }
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.55.0",
+    "typescript": "^5.3.3"
+  }
+}
