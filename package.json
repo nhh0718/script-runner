@@ -1,0 +1,80 @@
+{
+  "name": "script-runner",
+  "displayName": "Script Runner",
+  "description": "Run scripts from package.json with a convenient WebView panel",
+  "version": "0.0.1",
+  "publisher": "haitrieu",
+  "icon": "icon.png",
+  "keywords": [
+    "script",
+    "runner",
+    "npm",
+    "yarn",
+    "pnpm"
+  ],
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Extension Packs"
+  ],
+  "activationEvents": [
+    "workspaceContains:**/package.json",
+    "onWebviewPanel:scriptRunner"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "scriptRunner.refresh",
+        "title": "Script Runner: Refresh",
+        "icon": "$(refresh)"
+      },
+      {
+        "command": "scriptRunner.showOutput",
+        "title": "Script Runner: Show Output",
+        "icon": "$(terminal)"
+      }
+    ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "scriptRunnerView",
+          "title": "Script Runner",
+          "icon": "$(terminal)"
+        }
+      ]
+    },
+    "views": {
+      "scriptRunnerView": [
+        {
+          "id": "scriptRunner",
+          "name": "Scripts",
+          "type": "webview"
+        }
+      ]
+    },
+    "keybindings": [
+      {
+        "command": "scriptRunner.refresh",
+        "key": "ctrl+shift+r",
+        "mac": "cmd+shift+r"
+      }
+    ]
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "lint": "eslint src --ext ts",
+    "test": "node ./out/test/runTest.js"
+  },
+  "devDependencies": {
+    "@types/node": "^20.10.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.3.8",
+    "eslint": "^8.55.0",
+    "typescript": "^5.3.3"
+  }
+}
